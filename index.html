@@ -121,6 +121,11 @@ dialog p{margin:10px 16px 0;font-size:15px}
 .fine{font-size:14px;color:var(--muted);margin:12px 0 0}
 #msg.bad{color:#b3261e}#msg.good{color:#1b6e3c}
 @media(prefers-color-scheme:dark){#msg.bad{color:#ff8a80}#msg.good{color:#7ddc9e}}
+
+.js-partners-carousel{background-color: white;overflow:hidden;width:100%}
+.js-partners-track{display:flex;align-items:center;gap:100px;width:max-content}
+.js-partners-track img{height:65px;margin:20px ;width:auto;flex-shrink:0;object-fit:contain}
+
 </style>
 </head>
 <body>
@@ -133,6 +138,7 @@ dialog p{margin:10px 16px 0;font-size:15px}
  </nav>
 </div></header>
 
+<!-- Partners Carousel 
 <main id="accueil">
 <div class="lettre">
   <div class="wrap" role="group" aria-label="Partenaires institutionnels">
@@ -143,6 +149,36 @@ dialog p{margin:10px 16px 0;font-size:15px}
   <img src="uitof.png" alt="Université Ibn Tofail">
   </div>
 </div>
+-->
+
+<div class="js-partners-carousel">
+  <div class="js-partners-track">
+    <img src="ensak.png" alt="ENSA Kénitra">
+    <img src="royaume.png" alt="Ministère">
+    <img src="uitof.png" alt="Université Ibn Tofail">
+    <img src="celticblm.png" alt="Celtic BLM">
+    <img src="cerefrea.png" alt="CEREFREA">
+    <img src="isa.png" alt="ISA">
+    <img src="rennes2.png" alt="Rennes2">
+    <!-- Duplicated logos -->
+    <img src="ensak.png" alt="ENSA Kénitra">
+    <img src="royaume.png" alt="Ministère">
+    <img src="uitof.png" alt="Université Ibn Tofail">
+    <img src="celticblm.png" alt="Celtic BLM">
+    <img src="cerefrea.png" alt="CEREFREA">
+    <img src="isa.png" alt="ISA">
+    <img src="rennes2.png" alt="Rennes2">
+    <!-- Duplicated logos -->
+    <img src="ensak.png" alt="ENSA Kénitra">
+    <img src="royaume.png" alt="Ministère">
+    <img src="uitof.png" alt="Université Ibn Tofail">
+    <img src="celticblm.png" alt="Celtic BLM">
+    <img src="cerefrea.png" alt="CEREFREA">
+    <img src="isa.png" alt="ISA">
+    <img src="rennes2.png" alt="Rennes2">
+  </div>
+</div>
+
 
 <div class="hero"><div class="wrap">
   <p class="org">Le Département de Langues, Humanités et Gestion organise</p>
@@ -403,5 +439,44 @@ const K="colloque-draft";
 try{const d=JSON.parse(localStorage.getItem(K)||"null");if(d){Object.entries(d).forEach(([k,v])=>{if(f[k])f[k].value=v});$("draft").textContent="Brouillon restauré sur cet appareil.";f.resume.dispatchEvent(new Event("input"))}}catch(_){}
 f.addEventListener("input",()=>{try{localStorage.setItem(K,JSON.stringify(Object.fromEntries(new FormData(f))))}catch(_){}});
 </script>
+
+<script>
+const carousel = document.querySelector('.js-partners-carousel');
+const track = document.querySelector('.js-partners-track');
+
+let speed = 120; // pixels per second
+let paused = false;
+let lastTime = null;
+let position = 0;
+
+track.addEventListener('mouseenter', () => (paused = true));
+track.addEventListener('mouseleave', () => (paused = false));
+
+function animate(timestamp) {
+    if (!lastTime) lastTime = timestamp;
+    const delta = (timestamp - lastTime) / 1000;
+    lastTime = timestamp;
+
+    if (!paused) {
+        const trackWidth = track.scrollWidth;
+        const containerWidth = carousel.offsetWidth;
+
+        position -= speed * delta;
+
+        // Once the entire track has scrolled past the left edge,
+        // reset it just outside the right edge of the container
+        if (position <= -trackWidth) {
+            position = containerWidth;
+        }
+
+        track.style.transform = `translate3d(${position}px, 0, 0)`;
+    }
+
+    requestAnimationFrame(animate);
+}
+
+window.addEventListener('load', () => requestAnimationFrame(animate));
+</script>
+
 </body>
 </html>
